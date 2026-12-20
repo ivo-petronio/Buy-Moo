@@ -17,10 +17,8 @@ export const styles = StyleSheet.create({
     },
     contentHeader: {
         width: '100%',
-        height: 40,
         flexDirection: 'row',
         gap: 70,
-        alignItems: 'center',
         backgroundColor: '#fae9a3',
         paddingHorizontal: 20
     }
