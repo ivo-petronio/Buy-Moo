@@ -1,0 +1,27 @@
+import { StyleSheet } from 'react-native'
+
+export const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        alignItems: 'center',
+        backgroundColor: '#91e5ff',
+        paddingTop: 54,
+        paddingHorizontal: 40
+    },
+    content: {
+        flex: 1,
+        width: '100%',
+        backgroundColor: '#FFF',
+        borderRadius: 20,
+        overflow: 'hidden'
+    },
+    contentHeader: {
+        width: '100%',
+        height: 40,
+        flexDirection: 'row',
+        gap: 70,
+        alignItems: 'center',
+        backgroundColor: '#fae9a3',
+        paddingHorizontal: 20
+    }
+})

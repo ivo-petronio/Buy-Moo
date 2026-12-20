@@ -29,7 +29,23 @@ yarn-error.*
 .DS_Store
 *.pem
 
+# Android
+android/build/
+android/app/build/
+android/.gradle/
+android/.cxx/
+android/local.properties
+*.apk
+*.aab
+
+# IOS
+ios/Pods/
+ios/build/
+ios/*.xcworkspace/xcuserdata/
+ios/*.xcodeproj/xcuserdata/
+
 # local env files
+.env
 .env*.local
 
 # typescript
