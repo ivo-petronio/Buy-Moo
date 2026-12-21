@@ -53,10 +53,21 @@ function Home() {
     Alert.alert(`Removendo item [${id}]...`)
   }
 
+  function onEmptyList() {
+    return (
+      <Text style={styles.emptyList}>
+        Não há itens na cesta de compras.
+      </Text>
+    )
+  }
+
   return (
       <View style={styles.container}>
         <Header />
-        <Input placeholder="O que você quer comprar?" />
+        <Input 
+          placeholder="O que você deseja comprar?" 
+          placeholderTextColor={ '#aaa' }
+        />
         <Button> Anotar </Button>
         <View style={styles.content}>
           <View style={styles.contentHeader}>
@@ -72,7 +83,7 @@ function Home() {
             </TouchableOpacity>
           </View>
           <FlatList
-            data={ITEMS}
+            data={ ITEMS }
             keyExtractor={ item => item.id }
             renderItem={ ({ item }) => (
               <Item
@@ -82,7 +93,8 @@ function Home() {
               />
             )}
             style={{width: '100%'}}
-            contentContainerStyle={{paddingHorizontal: 20, paddingBottom: 80}}
+            contentContainerStyle={styles.listContent}
+            ListEmptyComponent={() => onEmptyList()}
           />
         </View>
         <Footer />

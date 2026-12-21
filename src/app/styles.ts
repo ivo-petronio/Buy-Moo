@@ -36,6 +36,16 @@ export function useStyles() {
             fontSize: 18,
             color: 'rgb(119, 120, 125)',
             fontWeight: 600
+        },
+        listContent: {
+            paddingHorizontal: 20, 
+            paddingBottom: 80
+        },
+        emptyList: {
+            fontSize: 18,
+            color: '#828282',
+            textAlign: 'center',
+            marginTop: 30
         }
     })
 }

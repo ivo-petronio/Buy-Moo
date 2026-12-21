@@ -21,7 +21,7 @@ export function Filter({ status, isActive, ...rest }: Props) {
                 <View style={styles.innerContainer}>
                     <StatusIcon status={status} />
                     <Text style={styles.label}>
-                        {status === FilterStatus.DONE ? "Comprados" : "Pendentes"}
+                        {status === FilterStatus.DONE ? "Coletados" : "Pendentes"}
                     </Text>
                 </View>
             </TouchableOpacity>
