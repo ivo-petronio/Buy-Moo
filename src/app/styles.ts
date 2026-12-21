@@ -21,5 +21,13 @@ export const styles = StyleSheet.create({
         gap: 70,
         backgroundColor: '#fae9a3',
         paddingHorizontal: 20
+    },
+    clearButton: {
+        marginLeft: 'auto',
+        justifyContent: 'center',
+        alignItems: 'center'
+    },
+    clearText: {
+        fontSize: 20
     }
 })

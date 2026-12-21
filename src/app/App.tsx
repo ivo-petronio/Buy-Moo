@@ -1,7 +1,7 @@
 import { Filter } from '@/components/Filter'
 import { FilterStatus } from '@/types/FilterStatus'
 
-import { View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { Header } from '@/components/Header'
 import { Input } from '@/components/Input'
 import { Button } from '@/components/Button'
@@ -24,6 +24,11 @@ export default function App() {
                 <Filter key={status} status={status} isActive />
               ))
             }
+            <TouchableOpacity style={styles.clearButton}>
+              <Text style={styles.clearText}>
+                Limpar
+              </Text>
+            </TouchableOpacity>
           </View>
         </View>
       </View>
