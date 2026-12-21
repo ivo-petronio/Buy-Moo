@@ -5,8 +5,11 @@ import { View } from 'react-native'
 import { Header } from '@/components/Header'
 import { Input } from '@/components/Input'
 import { Button } from '@/components/Button'
+import { StatusIcon } from '@/components/StatusIcon'
 
 import { styles } from '@/app/styles'
+
+const FILTER_STATUS: FilterStatus[] = [FilterStatus.DONE, FilterStatus.PENDING]
 
 export default function App() {
   return (
@@ -16,8 +19,11 @@ export default function App() {
         <Button> Anotar </Button>
         <View style={styles.content}>
           <View style={styles.contentHeader}>
-            <Filter status={FilterStatus.PENDING} isActive />
-            <Filter status={FilterStatus.DONE} isActive={ false } />
+            {
+              FILTER_STATUS.map( status => (
+                <Filter key={status} status={status} isActive />
+              ))
+            }
           </View>
         </View>
       </View>
