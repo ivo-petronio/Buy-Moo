@@ -10,6 +10,7 @@ export const styles = StyleSheet.create({
     },
     content: {
         flex: 1,
+        alignItems: 'center',
         width: '100%',
         backgroundColor: '#FFF',
         borderRadius: 20,

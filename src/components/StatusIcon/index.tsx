@@ -5,6 +5,6 @@ import { FilterStatus } from '@/types/FilterStatus'
 
 export function StatusIcon({ status } : { status: FilterStatus}) {
     return status === FilterStatus.DONE
-    ? <CircleCheck size={18} />
-    : <CircleDashed size={18} />
+    ? <CircleCheck size={22} />
+    : <CircleDashed size={22} />
 }

@@ -5,6 +5,7 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { Header } from '@/components/Header'
 import { Input } from '@/components/Input'
 import { Button } from '@/components/Button'
+import { Item } from '@/components/Item'
 
 import { styles } from '@/app/styles'
 
@@ -32,6 +33,9 @@ export default function App() {
               </Text>
             </TouchableOpacity>
           </View>
+          <Item data={{ status: FilterStatus.PENDING, description: "Chocolate" }}/>
+          <Item data={{ status: FilterStatus.PENDING, description: "Requeijão" }}/>
+          <Item data={{ status: FilterStatus.PENDING, description: "Desinfetante" }}/>
         </View>
       </View>
   )

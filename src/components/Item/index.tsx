@@ -1,21 +1,37 @@
 import {
     Text,
+    TouchableOpacity,
     View
 } from 'react-native'
 
 import { Trash2 } from 'lucide-react-native'
 
-import { styles } from './styles'
-
 import { FilterStatus } from '@/types/FilterStatus'
 import { StatusIcon } from '@/components/StatusIcon'
 
-export function Item() {
+import { styles } from './styles'
+
+type ItemData = {
+    status: FilterStatus
+    description: string
+}
+
+type Props = {
+    data: ItemData
+}
+
+export function Item( { data } : Props) {
     return (
         <View style={styles.container}>
-            <StatusIcon status={ FilterStatus.DONE } />
-            <Text> Café </Text>
-            <Trash2 />
+            <TouchableOpacity>
+                <StatusIcon status={ data.status } />
+            </TouchableOpacity>
+
+            <Text style={styles.description}> { data.description } </Text>
+
+            <TouchableOpacity>
+                <Trash2 style={styles.trashIcon} />
+            </TouchableOpacity>
         </View>
     )
 }
