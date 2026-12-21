@@ -28,7 +28,7 @@ const FILTER_STATUS: FilterStatus[] = [
 function Home() {
 
   const styles = useStyles()
-  const [filter, useFilter] = useState(FilterStatus.PENDING)
+  const [filter, setFilter] = useState(FilterStatus.PENDING)
 
   const [description, setDescription] = useState("")
   const [items, setItems] = useState<any>([])
@@ -82,7 +82,7 @@ function Home() {
                 key={status}
                 status={status}
                 isActive={status === filter}
-                onPress={() => useFilter(status)}
+                onPress={() => setFilter(status)}
               />
             ))
           }
