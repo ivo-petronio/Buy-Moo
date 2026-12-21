@@ -1,20 +1,58 @@
-import { Filter } from '@/components/Filter'
+import { 
+  Alert,
+  FlatList,
+  Text, 
+  TouchableOpacity, 
+  View 
+} from 'react-native'
+
 import { FilterStatus } from '@/types/FilterStatus'
 
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Filter } from '@/components/Filter'
 import { Header } from '@/components/Header'
 import { Input } from '@/components/Input'
 import { Button } from '@/components/Button'
 import { Item } from '@/components/Item'
 
-import { styles } from '@/app/styles'
+import { useStyles } from './styles'
+import { SafeAreaProvider } from 'react-native-safe-area-context'
+import { Footer } from '@/components/Footer'
 
 const FILTER_STATUS: FilterStatus[] = [
   FilterStatus.DONE,
   FilterStatus.PENDING
 ]
 
-export default function App() {
+const ITEMS = [
+    { id: "1", status: FilterStatus.PENDING, description: "Chocolate" },
+    { id: "2", status: FilterStatus.PENDING, description: "Café" },
+    { id: "3", status: FilterStatus.PENDING, description: "Panetone" },
+    { id: "4", status: FilterStatus.PENDING, description: "Chocolate" },
+    { id: "5", status: FilterStatus.PENDING, description: "Café" },
+    { id: "6", status: FilterStatus.PENDING, description: "Panetone" },
+    { id: "7", status: FilterStatus.PENDING, description: "Chocolate" },
+    { id: "8", status: FilterStatus.PENDING, description: "Café" },
+    { id: "9", status: FilterStatus.PENDING, description: "Panetone" },
+    { id: "10", status: FilterStatus.PENDING, description: "Chocolate" },
+    { id: "11", status: FilterStatus.PENDING, description: "Café" },
+    { id: "12", status: FilterStatus.PENDING, description: "Panetone" },
+    { id: "13", status: FilterStatus.PENDING, description: "Chocolate" },
+    { id: "14", status: FilterStatus.PENDING, description: "Café" },
+    { id: "15", status: FilterStatus.PENDING, description: "Panetone" }
+]
+
+function Home() {
+
+  const styles = useStyles()
+
+  function onToggleItem(id: string) {
+    Alert.alert(`Mudando status do item [${id}]...`)
+  }
+
+  function onRemoveItem(id: string) {
+    Alert.alert(`Removendo item [${id}]...`)
+  }
+
   return (
       <View style={styles.container}>
         <Header />
@@ -33,10 +71,29 @@ export default function App() {
               </Text>
             </TouchableOpacity>
           </View>
-          <Item data={{ status: FilterStatus.PENDING, description: "Chocolate" }}/>
-          <Item data={{ status: FilterStatus.PENDING, description: "Requeijão" }}/>
-          <Item data={{ status: FilterStatus.PENDING, description: "Desinfetante" }}/>
+          <FlatList
+            data={ITEMS}
+            keyExtractor={ item => item.id }
+            renderItem={ ({ item }) => (
+              <Item
+                data={{ status: item.status, description: item.description }}
+                onStatus={ () => onToggleItem(item.id) }
+                onRemove={ () => onRemoveItem(item.id) }
+              />
+            )}
+            style={{width: '100%'}}
+            contentContainerStyle={{paddingHorizontal: 20, paddingBottom: 80}}
+          />
         </View>
+        <Footer />
       </View>
+  )
+}
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <Home />
+    </SafeAreaProvider>
   )
 }

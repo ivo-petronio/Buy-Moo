@@ -18,18 +18,20 @@ type ItemData = {
 
 type Props = {
     data: ItemData
+    onStatus: () => void
+    onRemove: () => void
 }
 
-export function Item( { data } : Props) {
+export function Item( { data, onStatus, onRemove } : Props) {
     return (
         <View style={styles.container}>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={onStatus}>
                 <StatusIcon status={ data.status } />
             </TouchableOpacity>
 
             <Text style={styles.description}> { data.description } </Text>
 
-            <TouchableOpacity>
+            <TouchableOpacity onPress={onRemove}>
                 <Trash2 size={22} color={'#919191'} />
             </TouchableOpacity>
         </View>
