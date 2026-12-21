@@ -19,9 +19,9 @@ export function Filter({ status, isActive, ...rest }: Props) {
     return (
             <TouchableOpacity style={[styles.container, { opacity: isActive ? 1 : 0.5 }]} {...rest}>
                 <View style={styles.innerContainer}>
-                    <StatusIcon status={status} />
+                    {/* <StatusIcon status={status} /> */}
                     <Text style={styles.label}>
-                        {status === FilterStatus.DONE ? "Coletados" : "Pendentes"}
+                        {status === FilterStatus.PENDING ? "Pendentes" : "Coletados"}
                     </Text>
                 </View>
             </TouchableOpacity>

@@ -6,6 +6,8 @@ import {
   View 
 } from 'react-native'
 
+import { useState } from 'react'
+
 import { FilterStatus } from '@/types/FilterStatus'
 
 import { Filter } from '@/components/Filter'
@@ -19,8 +21,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { Footer } from '@/components/Footer'
 
 const FILTER_STATUS: FilterStatus[] = [
-  FilterStatus.DONE,
-  FilterStatus.PENDING
+  FilterStatus.PENDING,
+  FilterStatus.DONE
 ]
 
 const ITEMS = [
@@ -44,6 +46,7 @@ const ITEMS = [
 function Home() {
 
   const styles = useStyles()
+  const [ filter, useFilter ] = useState(FilterStatus.PENDING)
 
   function onToggleItem(id: string) {
     Alert.alert(`Mudando status do item [${id}]...`)
@@ -73,7 +76,12 @@ function Home() {
           <View style={styles.contentHeader}>
             {
               FILTER_STATUS.map( status => (
-                <Filter key={ status } status={ status } isActive />
+                <Filter
+                key={ status }
+                status={ status }
+                isActive={ status === filter }
+                onPress={ () => useFilter(status)}
+                />
               ))
             }
             <TouchableOpacity style={styles.clearButton}>
