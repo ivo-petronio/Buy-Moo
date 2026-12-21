@@ -6,5 +6,6 @@ export const styles = StyleSheet.create({
         height: 60,
         paddingHorizontal: 30,
         borderBottomWidth: 1,
-    }
+    },
+    
 })
