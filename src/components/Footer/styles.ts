@@ -8,6 +8,9 @@ export function useStyles() {
             justifyContent: 'flex-end',
             alignItems: 'center',
             paddingVertical: 10
+        },
+        text: {
+            fontSize: 12
         }
     })
 }

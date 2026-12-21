@@ -9,10 +9,10 @@ export function Footer() {
     const styles = useStyles()
     return (
         <View style={styles.container}>
-            <Text>
+            <Text style={styles.text}>
                 More one outlandish, but usefull software
             </Text>
-            <Text>
+            <Text style={styles.text}>
                 By Ivo Petrônio Enterprise ®
             </Text>
         </View>
