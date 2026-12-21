@@ -1,9 +1,9 @@
-import { 
+import {
   Alert,
   FlatList,
-  Text, 
-  TouchableOpacity, 
-  View 
+  Text,
+  TouchableOpacity,
+  View
 } from 'react-native'
 
 import { useState } from 'react'
@@ -25,28 +25,28 @@ const FILTER_STATUS: FilterStatus[] = [
   FilterStatus.DONE
 ]
 
-const ITEMS = [
-    { id: "1", status: FilterStatus.PENDING, description: "Chocolate" },
-    { id: "2", status: FilterStatus.PENDING, description: "Café" },
-    { id: "3", status: FilterStatus.PENDING, description: "Panetone" },
-    { id: "4", status: FilterStatus.PENDING, description: "Chocolate" },
-    { id: "5", status: FilterStatus.PENDING, description: "Café" },
-    { id: "6", status: FilterStatus.PENDING, description: "Panetone" },
-    { id: "7", status: FilterStatus.PENDING, description: "Chocolate" },
-    { id: "8", status: FilterStatus.PENDING, description: "Café" },
-    { id: "9", status: FilterStatus.PENDING, description: "Panetone" },
-    { id: "10", status: FilterStatus.PENDING, description: "Chocolate" },
-    { id: "11", status: FilterStatus.PENDING, description: "Café" },
-    { id: "12", status: FilterStatus.PENDING, description: "Panetone" },
-    { id: "13", status: FilterStatus.PENDING, description: "Chocolate" },
-    { id: "14", status: FilterStatus.PENDING, description: "Café" },
-    { id: "15", status: FilterStatus.PENDING, description: "Panetone" }
-]
-
 function Home() {
 
   const styles = useStyles()
-  const [ filter, useFilter ] = useState(FilterStatus.PENDING)
+  const [filter, useFilter] = useState(FilterStatus.PENDING)
+
+  const [description, setDescription] = useState("")
+  const [items, setItems] = useState<any>([])
+
+  function handleAdd() {
+    if (!description.trim())
+      return Alert.alert("Não é possível adicionar um item vazio!")
+
+    const newItem = Object.assign({
+      id: Math.random().toString(36).substring(2),
+      description,
+      status: FilterStatus.PENDING,
+    })
+
+    setItems( prevState => [...prevState, newItem])
+
+    setDescription("")
+  }
 
   function onToggleItem(id: string) {
     Alert.alert(`Mudando status do item [${id}]...`)
@@ -65,48 +65,50 @@ function Home() {
   }
 
   return (
-      <View style={styles.container}>
-        <Header />
-        <Input 
-          placeholder="O que você deseja comprar?" 
-          placeholderTextColor={ '#aaa' }
-        />
-        <Button> Anotar </Button>
-        <View style={styles.content}>
-          <View style={styles.contentHeader}>
-            {
-              FILTER_STATUS.map( status => (
-                <Filter
-                key={ status }
-                status={ status }
-                isActive={ status === filter }
-                onPress={ () => useFilter(status)}
-                />
-              ))
-            }
-            <TouchableOpacity style={styles.clearButton}>
-              <Text style={styles.clearText}>
-                Limpar
-              </Text>
-            </TouchableOpacity>
-          </View>
-          <FlatList
-            data={ ITEMS }
-            keyExtractor={ item => item.id }
-            renderItem={ ({ item }) => (
-              <Item
-                data={{ status: item.status, description: item.description }}
-                onStatus={ () => onToggleItem(item.id) }
-                onRemove={ () => onRemoveItem(item.id) }
+    <View style={styles.container}>
+      <Header />
+      <Input
+        placeholder="O que você deseja comprar?"
+        placeholderTextColor={'#aaa'}
+        onChangeText={setDescription}
+        value={description}
+      />
+      <Button onPress={() => handleAdd()}> Anotar </Button>
+      <View style={styles.content}>
+        <View style={styles.contentHeader}>
+          {
+            FILTER_STATUS.map(status => (
+              <Filter
+                key={status}
+                status={status}
+                isActive={status === filter}
+                onPress={() => useFilter(status)}
               />
-            )}
-            style={{width: '100%'}}
-            contentContainerStyle={styles.listContent}
-            ListEmptyComponent={() => onEmptyList()}
-          />
+            ))
+          }
+          <TouchableOpacity style={styles.clearButton}>
+            <Text style={styles.clearText}>
+              Limpar
+            </Text>
+          </TouchableOpacity>
         </View>
-        <Footer />
+        <FlatList
+          data={items}
+          keyExtractor={item => item.id}
+          renderItem={({ item }) => (
+            <Item
+              data={{ status: item.status, description: item.description }}
+              onStatus={() => onToggleItem(item.id)}
+              onRemove={() => onRemoveItem(item.id)}
+            />
+          )}
+          style={{ width: '100%' }}
+          contentContainerStyle={styles.listContent}
+          ListEmptyComponent={() => onEmptyList()}
+        />
       </View>
+      <Footer />
+    </View>
   )
 }
 
