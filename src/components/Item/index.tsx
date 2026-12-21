@@ -30,7 +30,7 @@ export function Item( { data } : Props) {
             <Text style={styles.description}> { data.description } </Text>
 
             <TouchableOpacity>
-                <Trash2 style={styles.trashIcon} />
+                <Trash2 size={22} color={'#919191'} />
             </TouchableOpacity>
         </View>
     )

@@ -5,12 +5,13 @@ export const styles = StyleSheet.create({
         width: '90%',
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
+        gap: 30,
         height: 60,
         paddingHorizontal: 30,
         borderBottomWidth: 1,
     },
     description: {
+        flex: 1,
         fontSize: 20
     },
     trashIcon: {
