@@ -68,21 +68,17 @@ function Home() {
     )
   }
 
-  async function getItems() {
-    const response = await itemStorage.get()
+  async function itemsByStatus() {
+    const response = await itemStorage.getByStatus(filter)
     setItems(response)
   }
 
   const data = useEffect(() => {
     try {
-      const result = getItems()
+      itemsByStatus()
     } catch (err) {
       console.log(err)
     }
-  }, [])
-
-  const updateList = useEffect(() => {
-    console.log("Filtro has changed!")
   }, [filter])
 
   return (
