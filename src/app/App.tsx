@@ -46,8 +46,9 @@ function Home() {
     })
 
     await itemStorage.add(newItem)
+    await itemsByStatus()
 
-    await getItems()
+    Alert.alert(`O item [${description}] foi adicionado à lista.`)
 
     setDescription("")
   }
