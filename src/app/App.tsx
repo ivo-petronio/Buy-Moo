@@ -6,7 +6,9 @@ import {
   View
 } from 'react-native'
 
-import { useState } from 'react'
+import { ItemStorage, itemStorage } from '@/storage/itemStorage'
+
+import { useEffect, useState } from 'react'
 
 import { FilterStatus } from '@/types/FilterStatus'
 
@@ -31,9 +33,9 @@ function Home() {
   const [filter, setFilter] = useState(FilterStatus.PENDING)
 
   const [description, setDescription] = useState("")
-  const [items, setItems] = useState<any>([])
+  const [items, setItems] = useState<ItemStorage[]>([])
 
-  function handleAdd() {
+  async function handleAdd() {
     if (!description.trim())
       return Alert.alert("Não é possível adicionar um item vazio!")
 
@@ -43,7 +45,9 @@ function Home() {
       status: FilterStatus.PENDING,
     })
 
-    setItems( prevState => [...prevState, newItem])
+    await itemStorage.add(newItem)
+
+    await getItems()
 
     setDescription("")
   }
@@ -63,6 +67,23 @@ function Home() {
       </Text>
     )
   }
+
+  async function getItems() {
+    const response = await itemStorage.get()
+    setItems(response)
+  }
+
+  const data = useEffect(() => {
+    try {
+      const result = getItems()
+    } catch (err) {
+      console.log(err)
+    }
+  }, [])
+
+  const updateList = useEffect(() => {
+    console.log("Filtro has changed!")
+  }, [filter])
 
   return (
     <View style={styles.container}>
