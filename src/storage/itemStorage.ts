@@ -47,15 +47,45 @@ async function remove(id: string) : Promise<void> {
         await save(updatedItems)
 
     } catch(err) {
-        throw new Error("REMOVE_ITEM: " + err)
+        throw new Error("ITEM_REMOVE: " + err)
+    }
+}
+
+async function clear() : Promise<void> {
+    try {
+        await AsyncStorage.removeItem(ITEMS_STORAGE_KEY)
+
+    } catch(err) {
+        throw new Error("ITEMS_CLEAR: " + err)
+    }
+}
+
+async function toggleItemStatus(id: string) : Promise<ItemStorage[]> {
+    try {
+        const response = await get()
+        const updatedItem = response.map( item =>
+            item.id === id
+            ?   {
+                ...item,
+                status: item.status === FilterStatus.PENDING
+                    ? FilterStatus.DONE
+                    : FilterStatus.PENDING
+                }
+            : item
+        )
+        await save(updatedItem)
+        return updatedItem
+    } catch(err) {
+        throw new Error("STATUS_ITEM: " + err)
     }
 }
 
 
 export const itemStorage = {
+    clear,
     get,
     getByStatus,
     remove,
-    save,
-    add
+    add,
+    toggleItemStatus
 }

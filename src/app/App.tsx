@@ -58,8 +58,9 @@ function Home() {
     setDescription("")
   }
 
-  function onToggleItem(id: string) {
-    Alert.alert(`Mudando status do item [${id}]...`)
+  async function handleStatus(id: string) {
+    await itemStorage.toggleItemStatus(id)
+    itemsByStatus()
   }
 
   async function handleRemove(id: string) {
@@ -67,10 +68,30 @@ function Home() {
     itemsByStatus()
   }
 
+  function handleClear() {
+    Alert.alert("Deletar", "Deseja realmente excluir toda a lista?", [
+      { text: "Não", style: "cancel" },
+      {
+        text: "Sim", onPress: async () => {
+          await itemStorage.clear()
+          setItems([])
+        }
+      }
+    ])
+  }
+
   function onEmptyList() {
+
+
+    let message: string = ""
+
+    message = filter === FilterStatus.PENDING
+      ? "Não há itens para serem coletados no momento."
+      : "Sua cesta está vazia."
+
     return (
       <Text style={styles.emptyList}>
-        Não há itens na cesta de compras.
+        {message}
       </Text>
     )
   }
@@ -80,7 +101,7 @@ function Home() {
     setItems(response)
   }
 
-  const data = useEffect(() => {
+  useEffect(() => {
     try {
       itemsByStatus()
     } catch (err) {
@@ -110,7 +131,10 @@ function Home() {
               />
             ))
           }
-          <TouchableOpacity style={styles.clearButton}>
+          <TouchableOpacity
+            style={styles.clearButton}
+            onPress={handleClear}
+          >
             <Text style={styles.clearText}>
               Limpar
             </Text>
@@ -122,7 +146,7 @@ function Home() {
           renderItem={({ item }) => (
             <Item
               data={{ status: item.status, description: item.description }}
-              onStatus={() => onToggleItem(item.id)}
+              onStatus={() => handleStatus(item.id)}
               onRemove={() => handleRemove(item.id)}
             />
           )}
