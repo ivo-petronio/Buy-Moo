@@ -62,8 +62,9 @@ function Home() {
     Alert.alert(`Mudando status do item [${id}]...`)
   }
 
-  function onRemoveItem(id: string) {
-    Alert.alert("Apagar", `Removendo item [${id}]...`)
+  async function onRemoveItem(id: string) {
+    await itemStorage.remove(id)
+    itemsByStatus()
   }
 
   function onEmptyList() {
