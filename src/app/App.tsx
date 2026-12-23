@@ -62,7 +62,7 @@ function Home() {
     Alert.alert(`Mudando status do item [${id}]...`)
   }
 
-  async function onRemoveItem(id: string) {
+  async function handleRemove(id: string) {
     await itemStorage.remove(id)
     itemsByStatus()
   }
@@ -123,7 +123,7 @@ function Home() {
             <Item
               data={{ status: item.status, description: item.description }}
               onStatus={() => onToggleItem(item.id)}
-              onRemove={() => onRemoveItem(item.id)}
+              onRemove={() => handleRemove(item.id)}
             />
           )}
           style={{ width: '100%' }}
