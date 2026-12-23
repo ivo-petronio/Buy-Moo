@@ -35,6 +35,7 @@ function Home() {
 
   const [description, setDescription] = useState("")
   const [items, setItems] = useState<ItemStorage[]>([])
+  const [itemsQuantity, setItemsQuantity] = useState<number>(0)
 
   async function handleAdd() {
     if (!description.trim())
@@ -96,6 +97,11 @@ function Home() {
     )
   }
 
+  async function itemsCounter() {
+    const counter = await itemStorage.getByStatus(FilterStatus.DONE)
+    setItemsQuantity(counter.length)
+  }
+
   async function itemsByStatus() {
     const response = await itemStorage.getByStatus(filter)
     setItems(response)
@@ -109,9 +115,13 @@ function Home() {
     }
   }, [filter])
 
+  useEffect(() => {
+    itemsCounter()
+  }, [items])
+
   return (
     <View style={styles.container}>
-      <Header />
+      <Header quantity={itemsQuantity} />
       <Input
         placeholder="O que você deseja comprar?"
         placeholderTextColor={'#aaa'}

@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
         height: 250,
         resizeMode: 'contain'
     },
-    checkouPanelAndLogo: {
+    checkoutPanelAndLogo: {
         width: '100%',
         flexDirection: 'row',
         paddingLeft: 60,
