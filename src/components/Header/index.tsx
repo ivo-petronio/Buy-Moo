@@ -1,10 +1,10 @@
 import { Image, View } from 'react-native'
-import { CheckoutPanel } from '@/components/CheckoutPanel'
+import { CheckoutData, CheckoutPanel } from '@/components/CheckoutPanel'
 
 import { styles } from './styles'
 
 type Props = {
-    data: CheckoutPanel
+    data: CheckoutData
 }
 
 export function Header({ data } : Props) {

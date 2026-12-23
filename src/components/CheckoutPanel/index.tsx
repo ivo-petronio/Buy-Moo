@@ -1,13 +1,13 @@
 import { Image, Text, View } from 'react-native'
 import { styles } from './styles'
 
-export type CheckoutPanel = {
+export type CheckoutData = {
     quantity: number
     total: number
 }
 
 type Props = {
-    data: CheckoutPanel
+    data: CheckoutData
 }
 
 export function CheckoutPanel({ data } : Props ) {
