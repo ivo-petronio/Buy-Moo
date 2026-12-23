@@ -60,7 +60,7 @@ async function clear() : Promise<void> {
     }
 }
 
-async function toggleItemStatus(id: string) : Promise<ItemStorage[]> {
+async function toggleItemStatus(id: string) : Promise<void> {
     try {
         const response = await get()
         const updatedItem = response.map( item =>
@@ -74,7 +74,7 @@ async function toggleItemStatus(id: string) : Promise<ItemStorage[]> {
             : item
         )
         await save(updatedItem)
-        return updatedItem
+        
     } catch(err) {
         throw new Error("STATUS_ITEM: " + err)
     }
