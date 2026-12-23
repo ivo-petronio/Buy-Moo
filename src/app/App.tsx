@@ -22,6 +22,7 @@ import { Item } from '@/components/Item'
 import { useStyles } from './styles'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { Footer } from '@/components/Footer'
+import { CheckoutPanel } from '@/components/CheckoutPanel'
 
 const FILTER_STATUS: FilterStatus[] = [
   FilterStatus.PENDING,
@@ -119,9 +120,14 @@ function Home() {
     itemsCounter()
   }, [items])
 
+  const checkoutPanel = {
+    quantity: itemsQuantity,
+    total: 49.90
+  }
+
   return (
     <View style={styles.container}>
-      <Header quantity={itemsQuantity} />
+      <Header data={checkoutPanel} />
       <Input
         placeholder="O que você deseja comprar?"
         placeholderTextColor={'#aaa'}
