@@ -1,6 +1,7 @@
 import {
   Alert,
   FlatList,
+  Keyboard,
   Text,
   TouchableOpacity,
   View
@@ -37,7 +38,7 @@ function Home() {
 
   async function handleAdd() {
     if (!description.trim())
-      return Alert.alert("Não é possível adicionar um item vazio!")
+      return Alert.alert("Alerta", "Não é possível adicionar um item vazio!")
 
     const newItem = Object.assign({
       id: Math.random().toString(36).substring(2),
@@ -45,10 +46,14 @@ function Home() {
       status: FilterStatus.PENDING,
     })
 
+    Keyboard.dismiss()
+
     await itemStorage.add(newItem)
     await itemsByStatus()
 
-    Alert.alert(`O item [${description}] foi adicionado à lista.`)
+    setFilter(FilterStatus.PENDING)
+
+    Alert.alert("Adicão de Item", `O item [${description}] foi adicionado à lista.`)
 
     setDescription("")
   }
@@ -58,7 +63,7 @@ function Home() {
   }
 
   function onRemoveItem(id: string) {
-    Alert.alert(`Removendo item [${id}]...`)
+    Alert.alert("Apagar", `Removendo item [${id}]...`)
   }
 
   function onEmptyList() {
